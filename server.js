@@ -1009,6 +1009,4 @@ if (!process.env.VERCEL) {
         console.log("============================================");
     });
 }
-
-// Export for Vercel serverless deployment
 module.exports = app;
