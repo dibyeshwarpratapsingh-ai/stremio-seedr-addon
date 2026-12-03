@@ -992,21 +992,23 @@ app.get("/", (req, res) => {
 // ============================================
 // Start Server
 // ============================================
-app.listen(PORT, () => {
-    console.log("============================================");
-    console.log("🎬 Seedr Cloud Player for Stremio");
-    console.log("============================================");
-    console.log("");
-    console.log("📍 Server running at: http://127.0.0.1:" + PORT);
-    console.log("");
-    console.log("🔧 To connect your Seedr account:");
-    console.log("   1. Open: http://127.0.0.1:" + PORT + "/configure");
-    console.log("   2. Follow the on-screen instructions");
-    console.log("   3. Click 'Install in Stremio' when done");
-    console.log("");
-    console.log("Press Ctrl+C to stop the server");
-    console.log("============================================");
-});
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log("============================================");
+        console.log("🎬 Seedr Cloud Player for Stremio");
+        console.log("============================================");
+        console.log("");
+        console.log("📍 Server running at: http://127.0.0.1:" + PORT);
+        console.log("");
+        console.log("🔧 To connect your Seedr account:");
+        console.log("   1. Open: http://127.0.0.1:" + PORT + "/configure");
+        console.log("   2. Follow the on-screen instructions");
+        console.log("   3. Click 'Install in Stremio' when done");
+        console.log("");
+        console.log("Press Ctrl+C to stop the server");
+        console.log("============================================");
+    });
+}
 
 // Export for Vercel serverless deployment
 module.exports = app;
